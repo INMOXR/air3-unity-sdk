@@ -1,0 +1,371 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>inmolib_common</name>
+    </assembly>
+    <members>
+        <member name="M:inmolib_common.ATWManager.StoreUnityGLEnv">
+            <summary>
+            使用协程的原因是，setResolution要下一帧才会生效，所以最好等待两帧
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:inmolib_common.ArPoseManager.OnApplicationPause(System.Boolean)">
+            <summary>
+            接受 android 的pause事件
+            </summary>
+            <param name = "pause" > true暂停，false恢复</param>
+        </member>
+        <member name="M:inmolib_common.ArPoseManager.Start6Dof">
+            <summary>
+            手动开启6Dof跟踪
+            </summary>
+        </member>
+        <member name="M:inmolib_common.ArPoseManager.Stop6Dof">
+            <summary>
+            手动关闭6Dof跟踪
+            </summary>
+        </member>
+        <member name="F:inmolib_common.ArPoseManager.arPose">
+            <summary>
+            眼镜姿态
+            </summary>
+        </member>
+        <member name="F:inmolib_common.ArPoseManager.arSixDofData">
+            <summary>
+            float数组类型的6dof源数据
+            </summary>
+        </member>
+        <member name="M:inmolib_common.ArPoseManager.GetAir3ImageData">
+            <summary>
+            获取vio的图像数据
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:inmolib_common.ArPoseManager.Air3CameraParams">
+            <summary>
+            相机参数，intrinsicParameters是相机内参矩阵（3x3），distortionCoefficients是相机畸变参数（5个）
+            </summary>
+        </member>
+        <member name="M:inmolib_common.ArPoseManager.GetAir3CameraParams">
+            <summary>
+            获取Air3相机参数
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:inmolib_common.BluetoothBeaconCore">
+            <summary>
+            蓝牙信标核心类,要开启位置信息才能使用
+            </summary>
+        </member>
+        <member name="F:inmolib_common.BluetoothBeaconCore.bluetoothBeaconCore">
+            <summary>
+            android 工具类对象
+            </summary>
+        </member>
+        <member name="F:inmolib_common.BluetoothBeaconCore.discoveryBeacons">
+            <summary>
+            蓝牙信标数据集，key是MAC地址，value是rssi强度
+            </summary>
+        </member>
+        <member name="F:inmolib_common.BluetoothBeaconCore.strongestSignMac">
+            <summary>
+            信号最强的蓝牙信标的MAC地址
+            </summary>
+        </member>
+        <member name="F:inmolib_common.BluetoothBeaconCore.strongestSignRssi">
+            <summary>
+            信号最强的蓝牙信标的rssi值
+            </summary>
+        </member>
+        <member name="F:inmolib_common.BluetoothBeaconCore.beaconDataCallback">
+            <summary>
+            蓝牙信标数据集回调
+            </summary>
+        </member>
+        <member name="F:inmolib_common.BluetoothBeaconCore.findBeaconCallback">
+            <summary>
+            最强信号的蓝牙信标回调
+            </summary>
+        </member>
+        <member name="F:inmolib_common.BluetoothBeaconCore.notFindBeaconCallback">
+            <summary>
+            没有搜索到蓝牙信标回调
+            </summary>
+        </member>
+        <member name="M:inmolib_common.BluetoothBeaconCore.StartDiscovery(System.Action{System.Collections.Generic.Dictionary{System.String,System.Int32}},System.Action{System.String,System.Int32},System.Action)">
+            <summary>
+            开始扫描蓝牙信标，只要开始就会循环扫描
+            </summary>
+            <param name="searchEndCallback">所有搜索结果的回调，目前用于展示日志</param>
+            <param name="findBluetooth">搜索到最强信号的回调</param>
+            <param name="notFindBluetooth">没有搜索到任何信标的回调</param>
+        </member>
+        <member name="M:inmolib_common.BluetoothBeaconCore.PauseDiscovery">
+            <summary>
+            结束扫描，等待waitingTime之后又会恢复扫描
+            </summary>
+        </member>
+        <member name="M:inmolib_common.BluetoothBeaconCore.StopDiscovery">
+            <summary>
+            停止扫描，不再扫描
+            </summary>
+        </member>
+        <member name="M:inmolib_common.BluetoothBeaconCore.BluetoothSearch">
+            <summary>
+            循环蓝牙扫描，持续searchingTime，然后等待waitingTime，一直重复直到StopDiscovery
+            </summary>
+        </member>
+        <member name="M:inmolib_common.BluetoothBeaconCore.DiscoveryBluetoothBeacon(inmolib_common.BeaconData)">
+            <summary>
+            发现蓝牙信标的回调
+            </summary>
+        </member>
+        <member name="T:inmolib_common.BeaconData">
+            <summary>
+            蓝牙信标的数据
+            </summary>
+        </member>
+        <member name="T:inmolib_common.DiscoveryBluetoothBeaconListener">
+            <summary>
+            蓝牙信标搜索结果回调
+            </summary>
+        </member>
+        <member name="F:inmolib_common.InmoAir3Player.air3Core">
+            <summary>
+            air3_core.aar 的启动类
+            </summary>
+        </member>
+        <member name="T:inmolib_common.InmoRingInputModule">
+            <summary>
+            inmo指环的输入类,用于注入事件到unity
+            必须要指定射线末尾位置才能使用
+            </summary>
+        </member>
+        <member name="F:inmolib_common.InmoRingInputModule.m_HorizontalAxis">
+            <summary>
+            监听的axis轴,用于事件切换
+            </summary>
+        </member>
+        <member name="F:inmolib_common.InmoRingInputModule.isInmoRingInputModuleEnable">
+            <summary>
+            是否开启InmoRing输入模块
+            </summary>
+        </member>
+        <member name="F:inmolib_common.InmoRingInputModule.raycaster">
+            <summary>
+            所有的射线检测器
+            </summary>
+        </member>
+        <member name="F:inmolib_common.InmoRingInputModule._InmoRingRayEndTransform">
+            <summary>
+            InmoRing射线末尾的位置，理解成鼠标位置
+            </summary>
+        </member>
+        <member name="F:inmolib_common.InmoRingInputModule._InmoRingRayEndScreenPos">
+            <summary>
+            InmoRing射线末尾的位置映射到屏幕位置
+            </summary>
+        </member>
+        <member name="F:inmolib_common.InmoRingInputModule.pointerEventData">
+            <summary>
+            Unity系统的输入事件，全局避免重复创建
+            </summary>
+        </member>
+        <member name="F:inmolib_common.InmoRingInputModule.raycastResult">
+            <summary>
+            图形射线的结果，全局避免重复创建
+            </summary>
+        </member>
+        <member name="F:inmolib_common.InmoRingInputModule.defaultRaycastResult">
+            <summary>
+            默认的射线结果，用于重置无射线结果
+            </summary>
+        </member>
+        <member name="F:inmolib_common.InmoRingInputModule.currentOverGo">
+            <summary>
+            当前InmoRing悬停时，射线检测的物体
+            </summary>
+        </member>
+        <member name="F:inmolib_common.InmoRingInputModule.isPressThisFrame">
+            <summary>
+            当前帧是否有按下操作
+            </summary>
+        </member>
+        <member name="F:inmolib_common.InmoRingInputModule.isReleaseThisFrame">
+            <summary>
+            当前帧是否有抬起操作
+            </summary>
+        </member>
+        <member name="M:inmolib_common.InmoRingInputModule.ActivateModule">
+            <summary>
+            InputModule被激活时调用一次
+            </summary>
+        </member>
+        <member name="M:inmolib_common.InmoRingInputModule.AddRaycaster(UnityEngine.UI.GraphicRaycaster)">
+            <summary>
+            添加一个画布到检测器
+            </summary>
+            <param name="gr"></param>
+        </member>
+        <member name="M:inmolib_common.InmoRingInputModule.RemoveRaycaster(UnityEngine.UI.GraphicRaycaster)">
+            <summary>
+            删除一个画布到检测器
+            </summary>
+            <param name="gr"></param>
+        </member>
+        <member name="M:inmolib_common.InmoRingInputModule.Process">
+            <summary>
+            每帧都会由基类自动调用
+            </summary>
+        </member>
+        <member name="M:inmolib_common.InmoRingInputModule.RingRayCast">
+            <summary>
+            处理按下状态，处理自定义图形射线
+            </summary>
+        </member>
+        <member name="M:inmolib_common.InmoRingInputModule.HandlePress">
+            <summary>
+            处理当前帧按下事件，可能是准备点击，可能是开始拖拽
+            </summary>
+        </member>
+        <member name="M:inmolib_common.InmoRingInputModule.HandleRelease">
+            <summary>
+            处理当前帧抬起事件，可能是完成点击，可能是结束拖拽
+            </summary>
+        </member>
+        <member name="M:inmolib_common.InmoRingInputModule.ProcessMove">
+            <summary>
+            处理移动事件, 在移动的过程中可能会触发进入和离开事件
+            </summary>
+        </member>
+        <member name="M:inmolib_common.InmoRingInputModule.ProcessDrag">
+            <summary>
+            处理拖拽事件
+            </summary>
+        </member>
+        <member name="M:inmolib_common.InmoRingInputModule.ShouldStartDrag(UnityEngine.Vector2,UnityEngine.Vector2,System.Single,System.Boolean)">
+            <summary>
+            判断是否开始拖拽, 可以使用EventSystem组件上的pixelDragThreshold
+            </summary>
+        </member>
+        <member name="F:inmolib_common.InmoRingManager.ringPoseCore">
+            <summary>
+            Android对象，用于射线3dof显示
+            </summary>
+        </member>
+        <member name="F:inmolib_common.InmoRingManager.hit">
+            <summary>
+            射线的检测结果
+            </summary>
+        </member>
+        <member name="F:inmolib_common.InmoRingManager.hitResult">
+            <summary>
+            射线是否碰撞到了物体
+            </summary>
+        </member>
+        <member name="F:inmolib_common.InmoRingManager.isF10Down">
+            <summary>
+            是否按下功能键
+            </summary>
+        </member>
+        <member name="F:inmolib_common.InmoRingManager.ringRayCastResultDelegate">
+            <summary>
+            air3戒指射线的碰撞结果托管
+            </summary>
+        </member>
+        <member name="M:inmolib_common.InmoRingManager.GetRayEndWS">
+            <summary>
+            获取射线末端的世界坐标位置
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:inmolib_common.InmoRingManager.RingRaycast">
+            <summary>
+            处理射线检测
+            </summary>
+        </member>
+        <member name="T:inmolib_common.Input">
+            <summary>
+            因为UnityPlayer.injectEvent会失败，所以覆盖unity的Input类，用于处理android事件的传入
+            </summary>
+        </member>
+        <member name="T:inmolib_common.RingPoseCore">
+            <summary>
+            提供Air ring在空间中的姿态，3dof
+            </summary>
+        </member>
+        <member name="F:inmolib_common.RingPoseCore.ringThreeDofData">
+            <summary>
+            float数组类型的3dof源数据
+            </summary>
+        </member>
+        <member name="F:inmolib_common.RingPoseCore.transformRingThreeDof">
+            <summary>
+            完成转换的四元数
+            </summary>
+        </member>
+        <member name="F:inmolib_common.RingPoseCore.ringPose">
+            <summary>
+            指环的姿态
+            </summary>
+        </member>
+        <member name="F:inmolib_common.RingPoseCore.inverseRingThreeDof">
+            <summary>
+            重置时的四元数的逆
+            </summary>
+        </member>
+        <member name="M:inmolib_common.RingPoseCore.ResetRingPose">
+            <summary>
+            重置3dof数据
+            </summary>
+        </member>
+        <member name="M:inmolib_common.RingPoseCore.ResetRingPose(UnityEngine.Quaternion)">
+            <summary>
+            重置3dof数据,并且先应用inverse
+            </summary>
+            <param name="inverse">先应用inverse,比如需要融合ARcamera的旋转</param>
+        </member>
+        <member name="T:inmolib_common.SingletonMonoBehaviour`1">
+            <summary>
+            继承于UnityEngine的MonoBehaviour脚本类使用。
+            目的是为了直接提供T的实例，同时提供单例功能。
+            </summary>
+            <typeparam name="T"></typeparam>
+        </member>
+        <member name="F:inmolib_common.SingletonMonoBehaviour`1.instance">
+            <summary>
+            T的对象实例，可以直接调用T对象方法和字段。
+            </summary>
+        </member>
+        <member name="M:inmolib_common.SingletonMonoBehaviour`1.Awake">
+            <summary>
+            unity的awake方法，用于创建T的实例。
+            </summary>
+        </member>
+        <member name="T:inmolib_common.SingletonScript`1">
+            <summary>
+            普通脚本类使用。
+            目的是为了直接提供T的实例，同时提供单例功能。
+            </summary>
+        </member>
+        <member name="P:inmolib_common.SingletonScript`1.instance">
+            <summary>
+            直接获取实例对象，不需要通过new创建对象为空会通过反射自动创建。
+            </summary>
+            <returns>实例对象</returns>
+        </member>
+        <member name="T:inmolib_common.WaitCallback">
+            <summary>
+            实现延迟执行方法的功能
+            </summary>
+        </member>
+        <member name="M:inmolib_common.WaitCallback.WaitAction(System.Single,System.Action)">
+            <summary>
+            延迟数秒后执行回调
+            </summary>
+            <param name="second">时间，单位秒</param>
+            <param name="callback">回调</param>
+        </member>
+    </members>
+</doc>
